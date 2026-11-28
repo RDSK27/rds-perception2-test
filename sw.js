@@ -1,5 +1,5 @@
 /* RDS Perception 2 - Service Worker */
-var CACHE = 'perception2-v33';
+var CACHE = 'perception2-v34';
 var ASSETS = [
   './',
   './index.html',
