@@ -375,7 +375,7 @@ if('serviceWorker' in navigator){
           <button class="start-btn rank-btn" ontouchend="event.stopPropagation();" onclick="showRanking()" aria-label="Ranking"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#333333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 13.5v7.5M7 4h10v5a5 5 0 0 1-10 0V4z"/><path d="M7 4H4v2a3 3 0 0 0 3 3M17 4h3v2a3 3 0 0 1-3 3"/></svg></button>
         </div>
       </div>
-  <div class="app-ver" style="margin-top:6px;padding-top:0;">v45</div>
+  <div class="app-ver" style="margin-top:6px;padding-top:0;">v46</div>
   <div id="user-name-bar" style="margin-top:8px;">
     <div style="display:flex;width:200px;gap:0;margin:0 auto;">
       <input id="user-ini-input" type="text" maxlength="3" placeholder="INI"
@@ -2753,7 +2753,7 @@ window.MPA={
       if(act.length>=3 || (act.length===2 && !(act[0]!==act[1] && pair.indexOf(act[0])>=0 && pair.indexOf(act[1])>=0))){ end({ok:false, msg:'Has pulsado varias teclas a la vez'}); return; }
       if(pair.indexOf(idx)<0){ end({ok:false, msg:'Has pulsado una tecla que no era de la pareja'}); return; }
       if(got[idx]) return;
-      got[idx]=true; k.classList.add('on');
+      got[idx]=true; k.classList.add('on'); try{ if(typeof sndKey==='function') sndKey(); }catch(_){}   /* 29-nov (Roberto): que suene la tecla, como en la app */
       if(got[pair[0]] && got[pair[1]]) end({ok:true, rt:performance.now()-t0});
     }
     function up(e){ delete downs[e.pointerId]; }
